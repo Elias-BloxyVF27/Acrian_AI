@@ -478,3 +478,14 @@ footer .developer-credit { margin: 0; }
     transition-duration: .01ms !important;
   }
 }
+
+/* ============ BOTÃO DO WHATSAPP ============ */
+.primary-btn.whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #128c4a;
+  color: #fff;
+  text-decoration: none;
+}
+.primary-btn.whatsapp-btn:hover:not(:disabled) { background: #0e7a3f; }
