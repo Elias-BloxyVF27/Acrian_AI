@@ -35,7 +35,7 @@
   --shadow: 0 18px 55px #153d2512;
 }
 
-:root[data-tema="dark"] {
+:root[data-tema="escuro"] {
   color-scheme: dark;
   --bg: #0e1a14;
   --glow: #123422;
