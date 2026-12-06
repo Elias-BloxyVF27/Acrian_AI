@@ -1,8 +1,14 @@
-// ACRIAN ChatBot — interface web
+// ACRIAN ChatBot: interface web
 // Como o frontend e o backend são servidos pelo mesmo serviço Render, usamos rotas relativas.
 // Depois de publicar o backend no Render, substitua pela URL do seu serviço, sem barra no final.
 // Exemplo: const API = "https://acrian-chatbot.onrender.com";
 const API = "https://acrian-ai.onrender.com";
+
+// WhatsApp que recebe as solicitações. Formato: 55 + DDD + número, só dígitos.
+// Exemplo: (75) 98130-3074 vira 5575981303074
+const WHATSAPP_ACRIAN = "5575981303074";
+const AVISO_WHATSAPP = "Para a equipe da ACRIAN receber seu pedido, toque em \"Enviar pelo WhatsApp\" e confirme o envio da mensagem.";
+
 const mensagens = document.getElementById("mensagens");
 const formChat = document.getElementById("formChat");
 const input = document.getElementById("mensagemInput");
@@ -73,7 +79,48 @@ document.querySelectorAll("[data-action]").forEach(btn => btn.addEventListener("
   else if (action === "informacoes") sendMessage("Quais informações institucionais sobre endereço, horários, ecopontos e projetos da ACRIAN estão confirmadas? Não invente dados que não estejam disponíveis.");
 }));
 function closeForm() { atalhoForm.hidden = true; atalhoForm.replaceChildren(); }
-function renderForm(title, description, fields, onSubmit) {
+
+// ---------- WhatsApp ----------
+function linhaOpcional(rotulo, valor) {
+  return valor && String(valor).trim() ? rotulo + ": " + String(valor).trim() : null;
+}
+function montarMensagemWhatsApp(tipo, v, protocolo) {
+  const linhas = tipo === "coleta"
+    ? [
+        "*Solicitação de coleta (ACRIAN Conecta)*",
+        linhaOpcional("Protocolo", protocolo),
+        "",
+        linhaOpcional("Nome", v.nome),
+        linhaOpcional("Contato", v.contato),
+        linhaOpcional("Endereço", v.endereco),
+        linhaOpcional("Ponto de referência", v.referencia),
+        linhaOpcional("Materiais", v.materiais),
+        linhaOpcional("Quantidade aproximada", v.volume),
+        linhaOpcional("Observações", v.observacoes)
+      ]
+    : [
+        "*Interesse em parceria (ACRIAN Conecta)*",
+        linhaOpcional("Protocolo", protocolo),
+        "",
+        linhaOpcional("Instituição", v.instituicao),
+        linhaOpcional("Tipo", v.tipo),
+        linhaOpcional("Responsável", v.responsavel),
+        linhaOpcional("Contato", v.contato),
+        linhaOpcional("Como gostaria de colaborar", v.mensagem)
+      ];
+  return linhas.filter(l => l !== null).join("\n");
+}
+function criarLinkWhatsApp(texto) {
+  const a = document.createElement("a");
+  a.className = "primary-btn whatsapp-btn";
+  a.href = "https://wa.me/" + WHATSAPP_ACRIAN + "?text=" + encodeURIComponent(texto);
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+  a.textContent = "Enviar pelo WhatsApp";
+  return a;
+}
+
+function renderForm(tipo, title, description, fields, onSubmit) {
   atalhoForm.hidden = false; atalhoForm.replaceChildren();
   const h = document.createElement("h3"); h.textContent = title;
   const p = document.createElement("p"); p.textContent = description;
@@ -101,15 +148,27 @@ function renderForm(title, description, fields, onSubmit) {
   form.addEventListener("submit", async e => {
     e.preventDefault(); submit.disabled = true; submit.textContent = "Enviando…";
     const values = Object.fromEntries(new FormData(form).entries());
-    try { const data = await onSubmit(values); result.className = "form-result"; result.textContent = data.mensagem + (data.solicitacao?.id ? " Protocolo: " + data.solicitacao.id : data.parceiro?.id ? " Protocolo: " + data.parceiro.id : ""); result.hidden = false; form.reset(); addMessage(result.textContent, "bot"); }
-    catch (err) { result.className = "form-result form-error"; result.textContent = err.message; result.hidden = false; }
-    finally { submit.disabled = false; submit.textContent = "Enviar solicitação"; }
+    try {
+      const data = await onSubmit(values);
+      const protocolo = data.solicitacao?.id || data.parceiro?.id || "";
+      const texto = data.mensagem + (protocolo ? " Protocolo: " + protocolo : "") + "\n\n" + AVISO_WHATSAPP;
+      result.className = "form-result"; result.textContent = texto; result.hidden = false;
+      addMessage(texto, "bot");
+      result.append("\n\n", criarLinkWhatsApp(montarMensagemWhatsApp(tipo, values, protocolo)));
+      form.reset();
+    } catch (err) {
+      // Se o servidor falhar, a pessoa ainda consegue enviar os dados direto pelo WhatsApp.
+      result.className = "form-result form-error";
+      result.textContent = err.message + "\n\nVocê ainda pode enviar os dados direto para a ACRIAN pelo WhatsApp:";
+      result.hidden = false;
+      result.append("\n\n", criarLinkWhatsApp(montarMensagemWhatsApp(tipo, values, "")));
+    } finally { submit.disabled = false; submit.textContent = "Enviar solicitação"; }
   });
   atalhoForm.append(h, p, form, result);
   atalhoForm.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 function showColetaForm() {
-  renderForm("Solicitar coleta de recicláveis", "O envio registra um pedido para avaliação. Não significa que a coleta esteja confirmada.", [
+  renderForm("coleta", "Solicitar coleta de recicláveis", "O envio registra um pedido para avaliação. Não significa que a coleta esteja confirmada.", [
     {name:"nome",label:"Nome",required:true},{name:"contato",label:"Telefone ou e-mail para retorno",required:true},
     {name:"endereco",label:"Endereço completo da coleta",required:true,full:true},
     {name:"referencia",label:"Ponto de referência",full:true},
@@ -119,7 +178,7 @@ function showColetaForm() {
   ], values => apiPost("/api/coletas", values));
 }
 function showParceiroForm() {
-  renderForm("Cadastro de parceiro", "Para empresas, escolas e instituições interessadas em colaborar com ações ambientais.", [
+  renderForm("parceria", "Cadastro de parceiro", "Para empresas, escolas e instituições interessadas em colaborar com ações ambientais.", [
     {name:"instituicao",label:"Nome da instituição",required:true},
     {name:"tipo",label:"Tipo de instituição/parceria",required:true,options:["Empresa","Escola","Órgão público","Condomínio","Organização social","Outra"]},
     {name:"responsavel",label:"Pessoa responsável",required:true},
