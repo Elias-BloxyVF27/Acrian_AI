@@ -2,10 +2,26 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#176b45">
+  <meta name="color-scheme" content="light dark">
   <meta name="description" content="Assistente virtual de reciclagem e atendimento da ACRIAN.">
   <title>ACRIAN | Assistente Virtual</title>
+
+  <!-- Aplica o tema salvo (ou o do aparelho) antes de desenhar a página, para não piscar -->
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("acrian-tema"); } catch (e) {}
+      if (t !== "escuro" && t !== "claro") {
+        t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro";
+      }
+      document.documentElement.dataset.tema = t;
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.content = t === "escuro" ? "#0e1a14" : "#176b45";
+    })();
+  </script>
+
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/png" href="logo-acrian.png">
 </head>
@@ -13,7 +29,7 @@
   <main class="app">
     <header class="topbar">
       <div class="brand">
-        <div class="logo-circle" title="Espaço para a logo da ACRIAN">
+        <div class="logo-circle" title="ACRIAN">
           <img id="logoImagem" src="logo-acrian.png" alt="Logo da ACRIAN" onerror="this.style.display='none';document.getElementById('logoFallback').style.display='grid'">
           <span id="logoFallback">♻</span>
         </div>
@@ -22,11 +38,14 @@
           <p><i class="online-dot"></i> Atendimento digital</p>
         </div>
       </div>
-      <button class="icon-btn" id="limparChat" aria-label="Limpar conversa" title="Nova conversa">↻</button>
+      <div class="top-actions">
+        <button class="icon-btn" id="temaBtn" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema">🌙</button>
+        <button class="icon-btn" id="limparChat" type="button" aria-label="Limpar conversa" title="Nova conversa">↻</button>
+      </div>
     </header>
 
     <section class="intro">
-      <div class="intro-icon">🌱</div>
+      <div class="intro-icon" aria-hidden="true">🌱</div>
       <div>
         <h2>Olá! Como posso ajudar?</h2>
         <p>Estou aqui para orientar sobre reciclagem, solicitações de coleta e parcerias com a ACRIAN.</p>
@@ -34,11 +53,11 @@
     </section>
 
     <nav class="quick-actions" aria-label="Atalhos">
-      <button data-action="reciclagem">♻️ <span>O que reciclar?</span></button>
-      <button data-action="coleta">🚚 <span>Solicitar coleta</span></button>
-      <button data-action="triagem">📷 <span>Analisar foto</span></button>
-      <button data-action="parceria">🤝 <span>Ser parceiro</span></button>
-      <button data-action="informacoes">📍 <span>Informações</span></button>
+      <button type="button" data-action="reciclagem"><span class="ico" aria-hidden="true">♻️</span><span class="label">O que reciclar?</span></button>
+      <button type="button" data-action="coleta"><span class="ico" aria-hidden="true">🚚</span><span class="label">Solicitar coleta</span></button>
+      <button type="button" data-action="triagem"><span class="ico" aria-hidden="true">📷</span><span class="label">Analisar foto</span></button>
+      <button type="button" data-action="parceria"><span class="ico" aria-hidden="true">🤝</span><span class="label">Ser parceiro</span></button>
+      <button type="button" data-action="informacoes"><span class="ico" aria-hidden="true">📍</span><span class="label">Informações</span></button>
     </nav>
 
     <section class="chat-panel">
@@ -85,6 +104,7 @@
     </footer>
   </main>
 
+  <script src="tema.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
