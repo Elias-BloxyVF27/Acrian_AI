@@ -1,4 +1,4 @@
-// ACRIAN — Backend do assistente virtual
+// ACRIAN: Backend do assistente virtual
 // Node.js + Express + Google Gemini. A chave da API fica somente no servidor.
 const express = require("express");
 const cors = require("cors");
@@ -54,14 +54,15 @@ Nome: ACRIAN - Associação dos Catadores e Catadoras de Material Reciclável.
 
 Endereço: Rua Moreira Rêgo, Centro, Alagoinhas - BA, CEP 48005-125.
 Referência: após a esquina das Casas Bahia.
-Telefone: (75) 99966-1743.
+WhatsApp: (75) 98130-3074.
+Telefone (somente ligações, não é WhatsApp): (75) 99966-1743.
 Horário de funcionamento informado: segunda-feira a sábado, das 07h às 17h.
 Instagram: @acrian_alagoinhas.
 Perfil oficial informado: https://www.instagram.com/acrian_alagoinhas/
 Localização no Google Maps: https://maps.app.goo.gl/oGiWRAuHxX3mJswR7
 
 Quando perguntarem onde fica a associação, informe o endereço e, se útil, a referência e o link do mapa.
-Quando perguntarem como entrar em contato, informe o telefone e o Instagram.
+Quando perguntarem como entrar em contato, informe o WhatsApp, o telefone para ligações e o Instagram. Deixe claro que o WhatsApp é o (75) 98130-3074 e que o (75) 99966-1743 é apenas telefone.
 Quando perguntarem sobre o horário, informe o horário acima, esclarecendo que alterações excepcionais devem ser confirmadas diretamente com a associação.
 
 MATERIAIS RECICLÁVEIS
@@ -83,13 +84,13 @@ COLETA DE MATERIAIS
 
 A ACRIAN oferece a possibilidade de buscar grandes volumes de materiais recicláveis, mediante confirmação da associação.
 
-Explique que o interessado pode registrar uma solicitação de coleta pelo chatbot, caso a funcionalidade esteja disponível.
+Explique que o interessado pode registrar uma solicitação de coleta pelo chatbot, caso a funcionalidade esteja disponível. Ao final do formulário, a pessoa deve tocar no botão "Enviar pelo WhatsApp" e confirmar o envio da mensagem, para que a equipe da associação receba o pedido com os dados preenchidos.
 
 Uma solicitação registrada não significa que a coleta foi aprovada ou agendada.
 
 Não prometa dia, horário, prazo, disponibilidade de veículo ou atendimento em determinado endereço. A equipe da associação precisa confirmar esses detalhes.
 
-Quando necessário, oriente o usuário a entrar em contato pelo telefone (75) 99966-1743.
+Quando necessário, oriente o usuário a entrar em contato pelo WhatsApp (75) 98130-3074 ou pelo telefone (75) 99966-1743 (somente ligações).
 
 PROJETOS E INICIATIVAS SOCIAIS
 
@@ -113,7 +114,7 @@ Se perguntarem sobre datas, locais, inscrições, critérios de participação o
 
 PARCERIAS
 
-A ACRIAN recebe manifestações de interesse em parcerias de instituições, empresas e escolas por meio do recurso de cadastro de parceiros do chatbot, quando disponível.
+A ACRIAN recebe manifestações de interesse em parcerias de instituições, empresas e escolas por meio do recurso de cadastro de parceiros do chatbot, quando disponível. Ao final do cadastro, a pessoa deve tocar no botão "Enviar pelo WhatsApp" e confirmar o envio da mensagem, para que a equipe da associação receba a manifestação de interesse.
 
 Explique que o envio do cadastro representa uma manifestação de interesse e não garante a aprovação ou formalização da parceria.
 
@@ -127,7 +128,7 @@ REGRAS OBRIGATÓRIAS DE CONFIABILIDADE
 
 3. Diferencie as informações fornecidas das informações que ainda precisam de confirmação.
 
-4. Quando não souber a resposta, diga claramente que não possui essa informação confirmada e indique o contato da associação: (75) 99966-1743.
+4. Quando não souber a resposta, diga claramente que não possui essa informação confirmada e indique o contato da associação: WhatsApp (75) 98130-3074 ou telefone (75) 99966-1743 (somente ligações).
 
 5. Não diga que uma coleta, parceria, inscrição ou agendamento foi confirmado apenas porque o usuário demonstrou interesse ou enviou um formulário.
 
